@@ -1,12 +1,11 @@
 // src/components/ChatListItem.tsx
 
-// Define the shape of the data this component expects
 type ChatListItemProps = {
   name: string;
   lastMessage: string;
   timestamp: string;
   avatarUrl: string;
-  active?: boolean; // Optional prop to show if it's the selected chat
+  active?: boolean;
 };
 
 export default function ChatListItem({
@@ -16,7 +15,6 @@ export default function ChatListItem({
   avatarUrl,
   active = false,
 }: ChatListItemProps) {
-  // Use a different background color if the chat is active
   const activeClass = active ? "bg-gray-200" : "hover:bg-gray-100";
 
   return (

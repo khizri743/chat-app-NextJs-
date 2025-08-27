@@ -2,39 +2,23 @@
 
 import ChatListItem from "./ChatListItems";
 import { CircleUserRound, MessageSquarePlus, Search } from "lucide-react";
+import { Chat } from "@/app/page"; // Import the Chat type
 
-// For now, we'll use hardcoded data. Later, this will come from a database.
-const dummyChats = [
-  {
-    name: "Alice",
-    lastMessage: "See you tomorrow!",
-    timestamp: "10:48 AM",
-    avatarUrl: "https://i.pravatar.cc/150?u=alice",
-  },
-  {
-    name: "Next.js Devs",
-    lastMessage: "Just pushed the update.",
-    timestamp: "10:42 AM",
-    avatarUrl: "https://i.pravatar.cc/150?u=group1",
-  },
-  {
-    name: "Bob",
-    lastMessage: "Haha, that was funny!",
-    timestamp: "Yesterday",
-    avatarUrl: "https://i.pravatar.cc/150?u=bob",
-  },
-  {
-    name: "Design Team",
-    lastMessage: "Can you check the new mockups?",
-    timestamp: "Yesterday",
-    avatarUrl: "https://i.pravatar.cc/150?u=group2",
-  },
-];
+// Define the props this component expects to receive
+type SidebarProps = {
+  chats: Chat[];
+  selectedChat: Chat | null;
+  onChatSelect: (chat: Chat) => void;
+};
 
-export default function Sidebar() {
+export default function Sidebar({
+  chats,
+  selectedChat,
+  onChatSelect,
+}: SidebarProps) {
   return (
     <div className="w-1/3 border-r border-gray-300 flex flex-col">
-      {/* Sidebar Header */}
+      {/* Header */}
       <header className="bg-gray-100 p-3 flex justify-between items-center border-b border-gray-300">
         <CircleUserRound size={40} className="text-gray-600" />
         <div className="flex items-center space-x-4">
@@ -62,16 +46,23 @@ export default function Sidebar() {
 
       {/* Chat List */}
       <div className="flex-1 overflow-y-auto">
-        {dummyChats.map((chat, index) => (
-          <ChatListItem
-            key={index}
-            name={chat.name}
-            lastMessage={chat.lastMessage}
-            timestamp={chat.timestamp}
-            avatarUrl={chat.avatarUrl}
-            // We'll make the first chat active for demonstration
-            active={index === 1}
-          />
+        {chats.map((chat) => (
+          <div key={chat.id} onClick={() => onChatSelect(chat)}>
+            <ChatListItem
+              name={chat.name}
+              // Display the last message of the chat
+              lastMessage={
+                chat.messages[chat.messages.length - 1]?.text ||
+                "No messages yet"
+              }
+              timestamp={
+                chat.messages[chat.messages.length - 1]?.timestamp || ""
+              }
+              avatarUrl={chat.avatarUrl}
+              // Set active if this chat's ID matches the selected chat's ID
+              active={selectedChat?.id === chat.id}
+            />
+          </div>
         ))}
       </div>
     </div>
